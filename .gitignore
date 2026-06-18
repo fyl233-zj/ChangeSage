@@ -1,0 +1,56 @@
+# Environment variables
+.env
+.env.local
+.env.production
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+*.egg-info/
+
+# Database
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build/Output
+dist/
+build/
+*.zip
+
+# Logs
+*.log
+
+# Test artifacts
+test-extension/
+test-page.html
+test-suite.html
+_test_*.js
+
+# Sensitive
+credentials.json
+*.key
+*.pem
+
+# Tools/codes (sensitive)
+tools/codes.txt
+
+# Backup files
+*.bak

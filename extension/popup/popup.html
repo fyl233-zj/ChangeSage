@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ChangeSage — AI网页监控</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div id="app">
+<div class="header">
+  <h1>ChangeSage</h1>
+  <span id="plan-badge" class="badge">免费版</span>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" id="tab-monitors">📊 监控</button>
+  <button class="tab" id="tab-changes">📝 变更 <span id="changes-badge" class="tab-badge" style="display:none">0</span></button>
+</div>
+
+<!-- Feedback banner -->
+<div id="feedback" class="feedback" style="display:none"></div>
+
+<!-- Monitors Tab -->
+<div id="panel-monitors" class="panel">
+
+  <!-- Settings -->
+  <div class="settings-toggle" id="settings-toggle">
+    <span>⚙ 设置</span><span id="toggle-icon">+</span>
+  </div>
+  <div class="settings-panel" id="settings-panel" style="display:none">
+    <label>DeepSeek API 密钥</label>
+    <input type="password" id="api-key-input" placeholder="sk-..." />
+    <div style="display:flex;gap:4px;margin-top:4px">
+      <button id="btn-save-key" class="btn primary btn-sm">保存密钥</button>
+      <button id="btn-clear-key" class="btn btn-sm">清除</button>
+    </div>
+    <div id="api-key-status" style="font-size:11px;margin-top:4px;color:#6b7280">未设置API密钥</div>
+
+    <!-- Activation Section -->
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e5e7eb">
+      <label>激活码（升级Pro）</label>
+      <input type="text" id="activation-input" placeholder="CS-XXXX-XXXX-XXXX" style="font-family:monospace;letter-spacing:1px" />
+      <button id="btn-activate" class="btn primary btn-sm" style="margin-top:4px">激活Pro</button>
+      <div id="activation-status" style="font-size:11px;margin-top:4px;color:#6b7280"></div>
+    </div>
+  </div>
+
+  <!-- Add Monitor -->
+  <div class="card">
+    <h3>➕ 添加监控</h3>
+    <input type="text" id="monitor-url" placeholder="输入要监控的网址" />
+    <input type="text" id="monitor-name" placeholder="名称（选填）" />
+    <select id="monitor-frequency">
+      <option value="600">每10分钟</option>
+      <option value="3600">每小时</option>
+      <option value="21600">每6小时</option>
+      <option value="86400">每天</option>
+    </select>
+    <button id="btn-add" class="btn primary">添加监控</button>
+  </div>
+
+  <!-- Monitor List -->
+  <div class="card">
+    <h3>我的监控 (<span id="monitor-count">-</span>/<span id="monitor-limit">3</span>)</h3>
+    <div id="monitor-list"><div class="empty">加载中...</div></div>
+    <button id="btn-check-now" class="btn" style="width:100%;margin-top:8px;font-size:11px">立即检查全部</button>
+  </div>
+
+  <!-- Upgrade Banner (free users only) -->
+  <div id="upgrade-banner" class="card highlight" style="display:none">
+    <h3>🚀 升级Pro</h3>
+    <p>¥49 永久买断 — 50个监控，更快的检查频率，AI智能摘要</p>
+    <p style="font-size:11px;color:#6b7280;margin-bottom:8px">前往面包多(mbd.pub)购买激活码，搜索 ChangeSage</p>
+  </div>
+
+</div>
+
+<!-- Changes Tab -->
+<div id="panel-changes" class="panel" style="display:none">
+  <div class="card">
+    <h3>📋 近期变更</h3>
+    <div id="changes-list"><div class="empty">暂无变更记录</div></div>
+  </div>
+</div>
+
+</div>
+<script src="../db.js"></script>
+<script src="../fetcher.js"></script>
+<script src="../differ.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

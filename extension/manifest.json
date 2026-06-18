@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ChangeSage — AI Website Change Monitor",
+  "version": "2.0",
+  "description": "Monitor any webpage for changes. AI tells you what changed and why it matters.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "contextMenus",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ChangeSage"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
